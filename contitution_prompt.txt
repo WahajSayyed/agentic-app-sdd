@@ -1,0 +1,44 @@
+/speckit.constitution
+
+We are building Agentic-SDLC — an AI-powered system where end user can utilize the existing agents.
+
+Core principles to enforce:
+- Spec-first: no code without a written spec
+- Three-layer architecture: agent framework (src/), API (web/), frontend (ui/) — 
+  layers never bleed into each other
+- Async-first: all DB operations use SQLAlchemy 2.0 async, all FastAPI endpoints async
+- Structured logging and SSE status events at every state transition
+- Use microservice architecture
+
+Tech stack (non-negotiable):
+- Agent: LangGraph
+- Backend: FastAPI, SQLAlchemy 2.0 async, Alembic, asyncpg, PostgreSQL 14+
+- Frontend: Next.js 14 App Router, TypeScript, Tailwind CSS, Recharts
+- Tooling: uv (Python), npm (Node), ruff (linting)
+
+Governance: constitution supersedes all other practices. All generated plans 
+must pass a constitution check before implementation begins.
+
+
+################################## Gemini CLI OUTPUT #########################################
+I have completed the initial constitution for the Agentic-SDLC project, version 1.0.0,
+  establishing core principles, the tech stack, and a three-layer architecture. All relevant
+  files, including .specify/memory/constitution.md and several templates, have been updated
+  and are ready for use.
+
+  Summary
+   - New Version: 1.0.0
+   - Rationale: Initial constitution setup for the Agentic-SDLC project, defining core
+     principles (Spec-First, Three-Layer Architecture, Async-First, Observability,
+     Microservices) and a specific technology stack (LangGraph, FastAPI, Next.js).
+   - Files Updated:
+     - .specify/memory/constitution.md
+     - .specify/templates/plan-template.md
+     - .specify/templates/spec-template.md
+     - .specify/templates/tasks-template.md
+   - Manual Follow-up: None required.
+   - Suggested Commit Message: docs: initialize constitution v1.0.0 and sync dependent
+     templates
+
+AFTER THAT I'VE MANUALLY UPDATED PLAN AND TASKS TEMPLATE TO MATCH THE DESIRED FORLDER STRUCTURE                                         
+#############################################################################################

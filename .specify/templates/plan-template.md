@@ -11,27 +11,21 @@
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Agent Framework**: LangGraph
+**Backend**: FastAPI, SQLAlchemy 2.0 async, Alembic, asyncpg, PostgreSQL 14+
+**Frontend**: Next.js 14 App Router, TypeScript, Tailwind CSS, Recharts
+**Tooling**: uv (Python), npm (Node), ruff (linting)
+**Architecture**: Microservice-ready, Three-layer (Agent, API, Frontend)
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **I. Spec-First**: Is there a written specification?
+- [ ] **II. Three-Layer Architecture**: Does the design respect `src/`, `web/`, and `ui/` boundaries?
+- [ ] **III. Async-First**: Are all DB operations and API endpoints asynchronous?
+- [ ] **IV. Observability**: Is structured logging and SSE status events planned for transitions?
+- [ ] **V. Microservice Architecture**: Is the feature designed for a microservice environment?
 
 ## Project Structure
 
@@ -47,48 +41,28 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
 ```
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+### Source Code (Three-Layer Architecture)
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+src/                     # Agent Framework (LangGraph)
+├── <agent_name>/   
+    ├── nodes/
+    ├── graphs/
+    └── schema/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+├── web/                                # FastAPI backend
+│   ├── main.py                         # App entry point, CORS, router registration
+│   ├── database.py                     # SQLAlchemy async engine and session
+│   ├── <app_name aka feature module>/                     # feature module
+│   │   ├── models.py                   # Execution ORM model
+│   │   ├── schemas.py                  # Pydantic request/response schemas
+│   │   ├── crud.py                     # DB operations
+│   │   └── router.py                   # REST endpoints + SSE stream
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+ui/                      # Frontend (Next.js)
+├── components/
+├── hooks/
+└── app/
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

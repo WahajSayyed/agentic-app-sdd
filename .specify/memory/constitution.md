@@ -1,50 +1,57 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- List of modified principles:
+  - [PRINCIPLE_1_NAME] → I. Spec-First
+  - [PRINCIPLE_2_NAME] → II. Three-Layer Architecture
+  - [PRINCIPLE_3_NAME] → III. Async-First
+  - [PRINCIPLE_4_NAME] → IV. Observability & Transitions
+  - [PRINCIPLE_5_NAME] → V. Microservice Architecture
+- Added sections: Technology Stack, Development Workflow
+- Removed sections: N/A
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (updated)
+  - ✅ .specify/templates/spec-template.md (updated)
+  - ✅ .specify/templates/tasks-template.md (updated)
+- Follow-up TODOs: N/A
+-->
+
+# Agentic-SDLC Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-First
+No code MUST be written without a corresponding written specification. This ensures all work is grounded in clear requirements and architectural design before implementation begins.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Three-Layer Architecture
+The system MUST maintain a strict separation between layers:
+- **Agent Framework**: `src/`
+- **API (Backend)**: `web/`
+- **Frontend (UI)**: `ui/`
+Layers MUST NEVER bleed into each other to ensure modularity and maintainability.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Async-First
+All database operations MUST use SQLAlchemy 2.0 async. All FastAPI endpoints MUST be asynchronous. This ensures the system remains highly responsive and handles concurrent requests efficiently.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observability & Transitions
+Structured logging and Server-Sent Events (SSE) status events MUST be implemented at every state transition. This provides transparency into the system's internal state and facilitates real-time monitoring and debugging.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Microservice Architecture
+The system MUST follow a microservice architectural pattern. This promotes scalability, fault isolation, and independent deployment of system components.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology Stack
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Agent Framework**: LangGraph
+- **Backend**: FastAPI, SQLAlchemy 2.0 async, Alembic, asyncpg, PostgreSQL 14+
+- **Frontend**: Next.js 14 App Router, TypeScript, Tailwind CSS, Recharts
+- **Tooling**: uv (Python), npm (Node), ruff (linting)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All generated plans MUST pass a constitution check before implementation begins. This gate ensures that every feature adheres to the core principles and technical standards defined here.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+The constitution supersedes all other practices. Amendments to this document require a version increment and re-ratification. All pull requests and architectural reviews must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-04-02 | **Last Amended**: 2026-04-02
